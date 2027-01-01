@@ -113,6 +113,14 @@
     color: var(--text-muted);
     text-align: center;
   }
+  /* On a phone the three columns do not fit: each row becomes a block. */
+  @media (max-width: 560px) {
+    table, tbody, tr, th, td { display: block; }
+    tr { border: 1px solid var(--border); border-radius: 8px; margin: 0 0 12px; overflow: hidden; }
+    th, td { border: 0; padding: 8px 12px; overflow-wrap: anywhere; }
+    td:first-child { background: var(--table-head); font-weight: 600; }
+    th { padding: 4px 12px; }
+  }
 </style>
 </head>
 <body>
