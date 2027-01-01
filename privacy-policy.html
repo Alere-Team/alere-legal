@@ -103,8 +103,8 @@
 
   <h1>Aleré Privacy Policy</h1>
   <div class="meta">
-    <div>Effective date: October 22, 2026</div>
-    <div>Version: 1.0</div>
+    <div>Effective date: January 1, 2027</div>
+    <div>Version: 1.1</div>
   </div>
 
   <p>Aleré ("the app") helps you understand how food, sleep, stress, and
@@ -119,34 +119,75 @@
   <div class="card">
     <h2>Data you provide</h2>
     <ul>
-      <li><strong>Account details</strong> — email address, username, and a
-      hashed password. Your account is stored on your device.</li>
+      <li><strong>Account details</strong> — email address, username, and password.
+      If you sign up with a name only, that account is stored on your device.
+      Aleré's server also gives it an anonymous ID when the app is online,
+      whether or not you use backup or Community.
+      If you sign up with an email and password, your email address and a
+      password credential are held by Aleré's sign-in service (Supabase).</li>
+      <li><strong>Tester agreement</strong> — if you accept the tester agreement,
+      Aleré's server records your account ID, the agreement version, when you
+      accepted, when the record arrived, the app version and whether you use
+      iPhone or Android, until you delete your account or turn off standard
+      backup.</li>
       <li><strong>Health profile</strong> — age, sex, height, weight,
       waist/hip measurements, lab values (e.g. fasting glucose, HbA1c),
-      lifestyle answers, dietary identity, and goals collected during
-      onboarding.</li>
+      lifestyle answers, dietary identity, goals and medications. It comes from
+      your answers in setup, from changes you make later and, if you connect
+      Apple Health or Health Connect, from the data read there.</li>
+      <li><strong>Ethnicity (optional)</strong> — only if you choose to give it.
+      It is kept on your phone. It is not in Aleré's backup or in the export
+      file. If you separately agree to a forecast test that uses it, the groups
+      you picked are sent to Aleré's server for that test.</li>
       <li><strong>Logs and scans</strong> — meal photos, CGM screenshots,
       lab-report photos, typed or spoken bio-logs, and chat messages you send
       to the Alis assistant.</li>
+      <li><strong>Health app data (optional)</strong> — if you connect Apple
+      Health or Health Connect, Aleré reads data from it and does not write to
+      it. On iPhone, Aleré reads blood glucose, steps, exercise minutes, heart
+      rate, resting heart rate, heart-rate variability, sleep, weight, height
+      and waist size.</li>
+      <li>On Android, Aleré reads six types of data from Health Connect: steps,
+      exercise, sleep, heart rate variability, resting heart rate and blood
+      glucose. Earlier versions could also read height, weight and other types, including blood pressure, body fat, blood oxygen and nutrition.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>Your data lives on your device, with an automatic backup</h2>
-    <p>Your health profile, health record, health history (steps, sleep,
-    heart-rate variability, resting heart rate, glucose, body measurements),
-    meal log, and the patterns Alis has learned are backed up automatically
-    to Aleré's database (Supabase, hosted in the United States, encrypted in
-    transit and at rest) so they survive logging out and back in. This backup
-    is <strong>on by default</strong>; access to your rows is restricted to
-    your own account.</p>
-    <p><strong>Never uploaded, under any setting:</strong> meal photo bytes /
-    image files, and calendar event titles, notes, locations, or attendees.
-    Chat message text is also not part of the backup.</p>
-    <p>Turn the backup off any time in <strong>Profile → Back up &amp;
-    sync</strong>, which deletes the server copy. Because accounts created
-    without an email are anonymous, a backup made under an anonymous account
-    cannot be restored on a different phone.</p>
+    <h2>Your data lives on your device, with a backup</h2>
+    <p><strong>Standard backup</strong> (the “Encrypted backup” switch in
+    Profile → Who can see my data) stores your health profile, health
+    record, health history (steps, sleep, heart-rate variability, resting heart
+    rate, glucose, body measurements), meals with any name or note you typed, the
+    check-ins (with what you typed), lab results and glucose-screenshot results
+    in your Metabolic Twin timeline, Alis patterns and personal calibration in
+    Aleré's database (Supabase, hosted in the United States, encrypted in transit and at rest). It excludes meal photos and chat text.
+    <strong>In setup, standard backup starts switched off and you choose
+    whether to turn it on. Older accounts may already have it on.</strong> Access to your rows is restricted to your own account.</p>
+    <p><strong>Continuous account storage.</strong> This is being rolled out and may not be available in your version yet.
+    It is a separate opt-in for
+    saving existing and future records. It replaces standard backup, even if
+    that was off. It also stores detailed glucose sensor traces, meal photos and
+    reference images, chat text, preferences, reminders, habits and progress
+    history. Files and records are private to your account.</p>
+    <p><strong>Never backed up:</strong> passwords, access keys and calendar
+    titles.</p>
+    <p>Go to <strong>Profile → Who can see my data</strong> to change your
+    choice. Turning off standard backup deletes the copy on Aleré's servers. This
+    also removes your Community profile, friend links and progress numbers, your
+    clinicians' access, the summary you sent them and the list of times it was
+    used, your usage history, your tester agreement record, and your research
+    choice and any research data. See also <a href="#older-copy">An older copy after logging out</a>. If you signed up with a name
+    only or with Apple, Aleré cannot bring your backup to a different phone. The
+    same can be true if you signed up with an email and have never logged in with
+    your password after signing up.</p>
+    <p>If you use continuous storage, stopping it turns off both modes and requests deletion of
+    both server copies. Your device keeps its data. If deletion is pending,
+    reconnect and tap Retry server deletion. Uninstalling the app alone does not
+    delete server copies. Storage is not a guarantee that every record has
+    already synced or can be restored. The app cannot yet bring the extra records
+    that only continuous storage saves, such as photos, chat text and detailed
+    sensor traces, back to a phone.</p>
   </div>
 
   <div class="card">
@@ -155,63 +196,151 @@
     share for analysis — meal photos, CGM screenshots, lab-report photos,
     voice or typed bio-logs, and chat messages (with relevant health
     context) — is sent to <strong>Google's Gemini API</strong> for one-time
-    processing, either directly from the app or by way of Aleré's own
-    backend relay when one is configured (the relay forwards the request and
-    does not keep a copy of your health data). Google processes this content
-    under Google's API terms and privacy policy. Aleré uses the response only
-    to show you your results, and this data is not used for advertising. You
-    are asked for consent before the first AI request, and you can decline;
-    if no AI backend or key is configured, nothing leaves your device for AI
-    analysis.</p>
+    processing, by way of Aleré's own secure proxy (which relays the request
+    and does not retain your health data). Google processes this content
+    under Google's API terms and privacy policy. Aleré uses the response
+    to show and save your results and, if Alis's memory is on, to keep memory
+    notes. This data is not used for advertising. You
+    are asked for consent before the first AI request, and you can decline.
+    Until you allow it, nothing is sent to Google for AI analysis. Withdraw it any time in
+    <strong>Profile → Who can see my data</strong>.</p>
+    <ul>
+      <li>AI requests, including chat, can also carry the name Alis calls you and
+      how you asked Alis to talk, when those are set.</li>
+      <li>A meal scan or description also carries your diet type and the foods you
+      avoid, are cutting back on or cannot have.</li>
+      <li>In chat, the health context includes your diet type, the foods you keep
+      (and why), the foods you avoid, are cutting back on or cannot have, and the
+      carb and fibre targets worked out from them, your age, sex, weight, height,
+      waist and hip measurements, lab results such as HbA1c and the fasting
+      blood-test marker, whether you report high blood pressure, your goals
+      (including GLP-1 medication if you chose that goal), your recent meals and
+      their glucose results (predicted and measured rises and peaks) and each
+      scanned meal's health score and sugar-clearance estimate, your metabolic age
+      and Carb handling number, your plans, memory notes and earlier messages in
+      that chat, summaries of CGM screenshots and lab reports you added and, with
+      Apple Health or Health Connect connected, your steps, sleep, Sleep Score,
+      HRV and resting heart rate.</li>
+      <li>Calendar titles and your friend list are never in an AI request.</li>
+    </ul>
+    <p>Aleré's own server also works out your glucose estimates. For this the app
+    sends the meal's name and nutrition numbers, the profile, food and health
+    details the estimate uses, and a few numbers worked out from your earlier
+    measured meals, such as how they compared with our estimates.</p>
+    <p>When you are signed in, AI requests and glucose-estimate requests carry
+    your sign-in session, so our server can tell which account a request comes
+    from. The server does not pass that session or your account ID on to
+    Google.</p>
+    <p>To limit misuse, the server counts requests under scrambled (hashed) forms
+    of your IP address and your account or app ID. Those counts are kept. It does
+    not save what is in the requests.</p>
   </div>
 
   <div class="card">
     <h2>Calendar (optional)</h2>
-    <p>If you turn on <strong>Connect calendar</strong> (Profile, or during
-    setup), Aleré reads the times of your upcoming events and assigns each a
-    broad category (for example "meeting," "workout," "travel") — entirely on
-    your phone. Over weeks, this lets the companion notice that a recurring
-    event tends to fall on days your stress reading is above your usual, and
-    suggest a short walk before it.</p>
-    <p><strong>Titles, notes, locations, and attendees are never stored and
-    never leave your device</strong> — not to Aleré's servers, not to any AI
-    provider. Only a category, a time, and an opaque key (so a renamed or
-    rescheduled recurring event is still recognized) are kept, on-device.
-    Turn it off any time in Profile → Calendar, or revoke calendar access in
-    your phone's Settings.</p>
+    <p>In builds with calendar access, you can let Alis read event times and
+    use titles on your phone to classify events, such as meetings or workouts.
+    Alis compares event patterns with stress readings to time suggestions. The
+    raw titles, notes, locations and attendee lists stay on your phone.</p>
+    <p>If backup is on, recurring event patterns can be backed up with the
+    event type, weekday, hour, a series identifier derived from the calendar and
+    stress information. Older versions could also back up a fingerprint derived
+    from a one-time event title. Someone who guesses the title may be able to
+    match that fingerprint.</p>
+    <p>Revoke calendar access in your phone's settings to stop future reads.
+    “Forget what Alis has noticed” clears learned patterns on this device. With
+    backup or continuous storage on, it also requests deletion from the server.
+    Copies may return if sync fails or another device uploads them again.</p>
   </div>
 
   <div class="card">
     <h2>Community (optional)</h2>
-    <p>If you choose to join the Community, Aleré creates a separate account
-    on its backend and shares only the progress numbers you choose to share —
-    your <strong>streak, points, and metabolic-age trend</strong> — and only
-    with friends whose requests you accept, while sharing stays on. Your
-    meals, photos, glucose predictions, and health profile are never shared
-    with other users through Community. You can turn off sharing, remove
-    friends, or stop using Community at any time.</p>
+    <p>If you choose to join the Community, Aleré stores the username you
+    pick and a friend code on its backend (Supabase), and shares only the
+    progress numbers you choose to share — your <strong>streak, points, weekly
+    wins, and metabolic-age trend</strong> — and only
+    with friends whose requests you accept, while sharing stays on. Anyone who knows your exact username or friend
+    code can find your profile. They can see your username and, if you set one,
+    your display name. They cannot see your progress numbers unless you are
+    friends. Your meals, photos, glucose predictions, and health profile are never
+    shared with other users through Community. You can turn off sharing, remove
+    friends, or stop using Community at any time. If you invite a friend by
+    e-mail, the invitation is written in <em>your own</em> mail app and sent from
+    your account; Aleré never receives or stores the address you type.</p>
   </div>
 
   <div class="card">
-    <h2>Anonymous usage data</h2>
-    <p>Aleré records <strong>which screens and features you use</strong> — that you
+    <h2>Clinician access (optional)</h2>
+    <p>In Profile → Clinician access you can let a clinician you choose read a
+    glucose summary that you send from the app. It holds summary numbers and
+    patterns, not photos or chat. You can take access back at any time and see
+    every time it was used.</p>
+  </div>
+
+  <div class="card">
+    <h2>Usage data</h2>
+    <p>Usage sharing is off until you choose to enable it. When it is on, Aleré
+    records <strong>which screens and features you use</strong> — that you
     opened Scan, that you finished setup, that you sent Alis a message — so we can
     see where the app confuses people and what is worth building next.</p>
     <ul>
       <li>It is stored on <strong>Aleré's own servers</strong> and shared with no
-      one. There is no analytics company involved and no tracking SDK in the app.</li>
+      one. These usage records go to no analytics company, and the app has no
+      advertising SDK. Crash reports, and the count of app sessions
+      that goes with them, go to Sentry under the separate rules below.</li>
       <li>It <strong>never</strong> includes a health value, a prediction or score,
       a food or macro, a lab result, a weight, your name or email, or anything you
-      typed. Only event names, counts and yes/no flags.</li>
-      <li>It is linked only to the <strong>anonymous account id</strong> the app
-      already uses — not to your name, your email, or any advertising or device
-      identifier.</li>
-      <li>It is <strong>on by default</strong> while Aleré is in open testing. You
-      can turn it off at any time in <strong>Profile → Your data → “Share anonymous
-      usage data”</strong>. Turning it off stops the recording immediately and
-      deletes anything not yet sent.</li>
-      <li>Deleting your account deletes it, along with everything else.</li>
+      typed. Only event names, fixed labels (such as a screen, a button or why a
+      request failed), counts, times in seconds and yes/no flags, with a random ID
+      for each time the app runs, the time the record
+      arrived, the app's version and build number, whether it runs on iPhone or Android, and
+      whether it is a test device.</li>
+      <li>These records are linked to your <strong>account ID</strong>. They carry
+      no advertising or device identifier.</li>
+      <li>In <strong>Profile → Who can see my data</strong>, turn <strong>“Share
+      usage data”</strong> on or off. This also controls crash reporting to
+      Sentry, which can include device details. Turning it off stops new usage
+      reporting and clears unsent usage events. It does not erase previously sent
+      events.</li>
+      <li>Deleting your account deletes these records too.</li>
     </ul>
+  </div>
+
+  <div class="card">
+    <h2>Crash reports and bug reports</h2>
+    <p>When Aleré crashes or hits an error, a <strong>crash report</strong> — and
+    a short diagnostic when an AI request fails — can go to Sentry (Functional
+    Software, Inc., United States), but only when “Share usage data” is on; with
+    it off nothing is sent. A report holds where in the app the error happened
+    and your device model, operating system and app version. Sentry also gets a
+    count of app sessions, so we can see how often the app crashes. Sentry may
+    receive your IP address.</p>
+    <p>Before a report leaves the app's JavaScript side, Aleré removes health
+    values, your name or email, chat text, photos and the contents of requests. A
+    crash in the app's native code is reported by Sentry's own library and does
+    not pass through that clean-up, so such a report may include technical
+    details, such as the addresses of network requests, that can be tied to your
+    account. Deleting your account does not remove crash reports already
+    sent.</p>
+    <p><strong>Problem reports.</strong> When you choose Report a problem in
+    Profile, Aleré writes your report as an email to its support inbox and opens
+    your own mail app or your phone's share sheet. The report holds what you
+    typed, the app version, your device model and system version, the screen you
+    came from and, if you add one, a screenshot. Nothing goes to Aleré until you
+    send it there. If you send it by email, we also receive your email address. No
+    health readings are added automatically. Check the text and image for private
+    information before sending.</p>
+    <p><strong>Sending reports inside the app.</strong> This is being rolled out and may not be available in your version yet.
+    With it, Aleré sends your message, account ID, device and version details,
+    source screen and up to four screenshots you selected to its private support
+    service. Aleré stores the report and uses Resend to deliver it to its support
+    inbox. No health readings are added automatically. If delivery is delayed, an
+    encrypted copy on this phone retries while your account is open. Cancelling
+    retries cannot recall a submitted report.</p>
+    <p><strong>Updates email and support lookup.</strong> This is being rolled out and may not be available in your version yet.
+    You can separately share an email for product updates and support lookup.
+    Remove it in Profile → About. Authorized support staff can look up your
+    account ID by a shared email, ID or display name. Lookups are audited.</p>
   </div>
 
   <div class="card">
@@ -219,8 +348,18 @@
     <ul>
       <li>No advertising or ad SDKs.</li>
       <li>No cross-app tracking.</li>
-      <li>No third-party analytics SDKs — the anonymous usage data described above
-      goes only to Aleré's own servers and to no one else.</li>
+      <li>No third-party analytics SDKs. The usage data described above goes only
+      to Aleré's own servers and to no one else.</li>
+      <li>Besides the SDKs that connect to Aleré's servers and to Google Gemini,
+      the app includes Sentry crash reporting (described above) and RevenueCat
+      (RevenueCat, Inc.), which handles subscriptions bought through Apple or
+      Google. RevenueCat is switched on only in a build set up for subscriptions,
+      and then receives your Aleré account ID, the store's purchase receipts and
+      basic device details such as the app version — never a health value, your
+      name or email.</li>
+      <li>Subscriptions and beta access codes. This is being rolled out and may not be available in your version yet.
+      Aleré's server keeps your subscription status and a record of any beta access
+      code you redeem, linked to your account ID.</li>
       <li>No selling or sharing of personal or health data with data brokers
       or any other third party outside what is described on this page.</li>
     </ul>
@@ -228,20 +367,50 @@
 
   <div class="card">
     <h2>Exporting and deleting your data</h2>
-    <p><strong>Download your data</strong> any time from within the app —
-    this produces a file with your profile, health record, meal log (macros
+    <p><strong>Download your data</strong> any time in Profile → Download my
+    data. This produces a file with your profile, health record, meal log (macros
     and predicted peaks, without photo bytes), health history, and learned
-    patterns. Chat messages and photo files are not included in the export
-    file.</p>
-    <p><strong>Profile → Delete account</strong> deletes the
-    server backup of your health profile, health record, sleep, glucose,
-    meals, and learned patterns first, then permanently erases your account,
+    patterns. Chat messages, Alis memory notes and photo files are not included
+    in the export file.</p>
+    <p><strong>Profile → Delete account</strong> deletes your
+    server copies (standard backup and, if you used it, continuous storage), your Community data
+    and your usage records first. It then asks Aleré's server to delete your
+    sign-in record, and erases your account,
     health profile, Metabolic Twin timeline, and chat history from this
     device. Uninstalling the app removes only the local copy — use Delete
-    Account first if you also want the server backup gone. If you joined
-    Community, your Community profile and shared stats are separate from
-    this health backup; turn off sharing and remove friends to stop sharing
-    them, and contact us (below) to remove the Community account itself.</p>
+    account first if you also want the server backup gone.</p>
+    <p>If server deletion cannot finish (for example, the server cannot be
+    reached), the record stays — contact us (below), and we will remove it
+    once we can confirm that the request comes from you. For
+    Apple accounts, deleting Aleré's sign-in record does not revoke Sign in with
+    Apple. To disconnect Aleré, open Sign in with Apple in your Apple Account
+    settings.</p>
+    <p id="older-copy"><strong>An older copy after logging out.</strong> In current
+    app builds, logging out can leave an older copy of your data on Aleré's
+    server. This can happen if you signed up with a name only or with Apple, or if
+    your email account was made before our server handled email sign-in or while
+    our server could not be reached or had a problem. When you log in again, your
+    data is still on your phone, but backup starts a new server copy. Turning off
+    backup, stopping Research sharing or deleting your account then affects only
+    the new copy, and the app does not warn you about the older one. Other users
+    cannot open the backup in it. But your Community friends may still see your
+    old profile, and your old progress numbers if sharing was on. A clinician you
+    gave access to may still read the summary you sent. You cannot stop either of
+    these in the app. If this may apply to you and you have logged out and back
+    in, email <a href="mailto:support@alerelabs.ai">support@alerelabs.ai</a> and
+    wait for our reply before you delete your account or turn off backup. Send the
+    User ID shown in Profile → About (Build 103 or later), and any earlier User ID
+    or Community username you have. We use them to look for the older copy. If we
+    cannot tell which copy is yours, or cannot confirm that the request comes from you,
+    we will tell you so, and we will not delete that copy.</p>
+    <p>Reports other people filed against you in Community are kept. So is another
+    member's block on you. If you are a clinician, the record that you accessed a
+    client's data is kept so that access stays accountable. So is the client's
+    record that they once gave you access. The access itself ends. The Community,
+    clinician and request-count records have no set end date.</p>
+    <p>Our database backups can still hold a copy of data you deleted. We keep the
+    newest 28 backups and delete the oldest as new ones are made. Bug reports you
+    sent us by email stay in our support inbox.</p>
   </div>
 
   <div class="card disclaimer">
@@ -266,11 +435,11 @@
 
   <div class="card">
     <h2>Contact</h2>
-    <p>Questions about this policy: <a href="mailto:privacy@alerelabs.ai">privacy@alerelabs.ai</a></p>
+    <p>Questions about this policy: <a href="mailto:support@alerelabs.ai">support@alerelabs.ai</a></p>
   </div>
 
   <footer>
-    Aleré Labs · Privacy Policy · Version 1.0, effective October 22, 2026.
+    Aleré Labs · Privacy Policy · Version 1.1.
   </footer>
 </div>
 </body>
