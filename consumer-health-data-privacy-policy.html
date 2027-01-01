@@ -84,14 +84,6 @@
   }
   ul { padding-left: 20px; margin: 8px 0; }
   a { color: var(--accent); }
-  .placeholder {
-    background: var(--banner-bg);
-    color: var(--banner-text);
-    border: 1px dashed var(--banner-border);
-    border-radius: 6px;
-    padding: 2px 6px;
-    font-size: 13px;
-  }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -128,8 +120,8 @@
 
   <h1>Consumer Health Data Privacy Policy</h1>
   <div class="meta">
-    <div>Effective date: October 22, 2026</div>
-    <div>Version: 1.0</div>
+    <div>Effective date: {{EFFECTIVE_DATE}}</div>
+    <div>Version: 1.1</div>
   </div>
 
   <p>This is Aleré's <strong>standalone Consumer Health Data Privacy
@@ -155,14 +147,23 @@
       <tr>
         <td>Health profile — age, sex, height, weight, waist/hip
         measurements, lab values (e.g. fasting glucose, HbA1c), lifestyle
-        answers, dietary identity, goals</td>
-        <td>Entered by you during onboarding</td>
-        <td>Estimate insulin sensitivity and personalize wellness
-        guidance</td>
+        answers, dietary identity, goals, medications</td>
+        <td>Entered by you in setup or later, or read from Apple Health / Health
+        Connect if you connect them</td>
+        <td>Estimate your glucose response and how your body handles carbs, and
+        personalize wellness guidance</td>
       </tr>
       <tr>
-        <td>Health history — steps, sleep, heart-rate variability, resting
-        heart rate, glucose readings, body measurements</td>
+        <td>Ethnicity (optional)</td>
+        <td>Entered by you, only if you choose to</td>
+        <td>Kept on your phone and not in Aleré's backup. If you separately agree
+        to a forecast test that uses it, the groups you picked are sent to Aleré's
+        server for that test. It does not change the forecasts you see.</td>
+      </tr>
+      <tr>
+        <td>Health history — steps, exercise, sleep, heart-rate variability,
+        resting heart rate and glucose readings and, on iPhone, heart rate,
+        weight, height and waist size</td>
         <td>Apple Health / Health Connect, if you connect them</td>
         <td>Personalize wellness estimates and companion insights</td>
       </tr>
@@ -190,16 +191,21 @@
         (e.g. "meeting") and time, never the title/notes/location/attendees
         </td>
         <td>Your device calendar, only if you opt in</td>
-        <td>Notice recurring-event / stress patterns, on-device only</td>
+        <td>Identify recurring event and stress patterns. Backup can include
+        event type, weekday, hour and stress information when enabled.</td>
       </tr>
       <tr>
-        <td>Community progress numbers — streak, points, metabolic-age
-        trend</td>
+        <td>Community progress numbers — streak, points, weekly wins,
+        metabolic-age trend</td>
         <td>Derived from your app usage, only if you join Community</td>
         <td>Show your progress to friends who accepted your request, while
         you keep sharing on</td>
       </tr>
     </table>
+    <p>On Android, Aleré reads six types of data from Health Connect: steps,
+    exercise, sleep, heart rate variability, resting heart rate and blood glucose.
+    Earlier versions could also read height, weight and other types, including blood pressure, body fat, blood oxygen and nutrition. Aleré does not write to
+    Apple Health or Health Connect.</p>
   </div>
 
   <div class="card">
@@ -208,32 +214,50 @@
       <li><strong>Google (Gemini API)</strong> — the specific content you
       submit for a scan or chat (meal photos, CGM/lab images, bio-log text or
       audio, chat messages) is sent to Google's Gemini API for one-time
-      processing, either directly or by way of Aleré's own backend relay,
-      only after you consent, and only while AI features are enabled. Google
-      processes it under Google's own API terms and privacy policy.</li>
+      processing, by way of Aleré's own secure proxy, only after you consent, and only while AI features are enabled. Google
+      processes it under Google's own API terms and privacy policy. The general
+      Privacy Policy lists the health context sent with a chat message.</li>
       <li><strong>Supabase</strong> — Aleré's database and backend host
       (United States), acting strictly as Aleré's data processor. Supabase
-      stores the encrypted backup of your health profile, health history,
-      meal log, and learned patterns, and (if you join Community) your
-      Community profile and shared stats.</li>
-      <li><strong>Nobody else.</strong> Aleré does not share, disclose, or
-      sell consumer health data to advertisers, data brokers, analytics
-      vendors, or any other third party. There is no "sale" pathway in the
+      stores private account records for backup, when it is on (and files, if you
+      use continuous account storage), and, if you join Community, your shared
+      profile and stats.</li>
+      <li><strong>Resend</strong> processes messages and attachments you submit
+      to support for delivery to Aleré. This is being rolled out and may not be available in your version yet.</li>
+      <li><strong>A clinician you choose</strong> — only if you give access in
+      Profile → Clinician access. They can read a glucose summary that you send
+      from the app, until you take access back.</li>
+      <li><strong>Community friends you accept</strong> — your streak, points,
+      weekly wins and metabolic-age trend, while sharing is on.</li>
+      <li><strong>Sentry</strong> — crash reports, only if “Share usage data” is
+      on (see Privacy Policy).</li>
+      <li><strong>RevenueCat</strong> — your Aleré account ID and subscription
+      receipts, in builds with subscriptions.</li>
+      <li><strong>No one else except as listed above.</strong> Aleré does not
+      share, disclose, or sell consumer health data to advertisers, data brokers
+      or analytics vendors. There is no "sale" pathway in the
       app.</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>Consent</h2>
-    <p>Collecting your health data and sharing specific content with Google
-    for AI analysis are treated as <strong>separate consents</strong>, never
+    <p>Backing up your health data and sharing specific content with Google
+    for AI analysis are <strong>separate choices</strong>, never
     bundled into one blanket agreement:</p>
     <ul>
       <li>You are asked to agree before the first AI request that would send
       your content to Google's Gemini API; you can decline and keep using
       the app's non-AI features.</li>
-      <li>Consent can be withdrawn at any time by turning AI features off; no
-      further content is sent to Google after withdrawal.</li>
+      <li>Consent can be withdrawn at any time by withdrawing AI consent in
+      Profile → Who can see my data; no further content is sent to Google after
+      withdrawal.</li>
+      <li>Standard backup (the “Encrypted backup” switch in Profile → Who can see my
+      data) is a separate choice. In setup it starts switched off and
+      you choose whether to turn it on. Older accounts may already have it on.</li>
+      <li>Continuous account storage is another separate opt-in. This is being rolled out and may not be available in your version yet. It also stores
+      detailed glucose sensor traces, meal photos and reference images, chat text,
+      preferences, reminders, habits and progress history.</li>
       <li>Using a de-identified copy of your data to improve Aleré's predictions is a separate, optional consent, off by default (see "Research to improve our predictions" below).</li>
       <li>Aleré does not sell consumer health data, so there is no separate
       "sale" consent to give.</li>
@@ -242,39 +266,42 @@
 
   <div class="card">
     <h2>Research to improve our predictions (optional)</h2>
-    <p>If you choose to take part (Profile → Your data → Research sharing), we use a de-identified copy of some of your health data, including data recorded since you started using Aleré, to improve the models that power Aleré's predictions for all members. Taking part is optional and separate from your other consents, and Aleré works the same whether or not you take part.</p>
+    <p>If you choose to take part (Profile → Who can see my data → Research sharing), we use a de-identified copy of some of your health data, including data recorded since you started using Aleré, to improve the models that power Aleré's predictions for all members. Taking part is optional and separate from your other consents, and Aleré works the same whether or not you take part.</p>
     <ul>
       <li><strong>What we use:</strong> meal macronutrients and timing; glucose readings and the glucose curves we predicted; sleep, heart rate, heart-rate variability, steps and activity; and your age range, sex, body measurements and lab results in ranges, and your selected goal.</li>
       <li><strong>What we do not use:</strong> your name, contact details, account or device identifiers, location, calendar dates, photos you upload, your conversations with Alis, or your calendar.</li>
       <li><strong>How we protect it:</strong> research data is stored separately from your account under a random code, encrypted, and accessible only to the people and systems that need it for this purpose, with access logged. It is processed only by Aleré on our cloud provider's infrastructure (currently Supabase). We do not sell research data, use it for advertising, or share it with outside AI model providers or any other third party.</li>
-      <li><strong>Your choice:</strong> you can stop taking part at any time in Profile → Your data or by contacting us. We will stop using your data for research and delete your research data within 45 days. Models already improved using past data are not retrained, but your data itself is deleted.</li>
+      <li><strong>Your choice:</strong> you can stop taking part at any time in Profile → Who can see my data → Research sharing or by contacting us. We will stop using your data for research and delete your research data within 45 days, unless an older copy was left after logging out and we cannot tell which copy is yours, or cannot confirm that the request comes from you. In that case we will tell you so within the same 45 days. Models already improved using past data are not retrained, but the research data we can match to you is deleted.</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>Your rights and how to exercise them, in the app</h2>
     <ol>
-      <li><strong>Access / know what we hold</strong> — Profile → Export /
-      Download your data produces a file with your health profile, health
-      record, meal log, health history, and learned patterns. (Chat messages
-      and photo files are not included in the export file.)</li>
+      <li><strong>Access / know what we hold</strong> — Profile → Download my
+      data produces a file with your health profile, health
+      record, meal log, health history, and learned patterns. (Chat messages,
+      Alis memory notes and photo files are not included in the export file.)</li>
       <li><strong>Delete</strong> — Profile → Delete account
-      deletes the server backup of your health data, then permanently erases
-      your account, health profile, meal timeline, and chat history from
-      your device. If you joined Community, contact us (below) to remove
-      that separate Community account.</li>
-      <li><strong>Withdraw consent</strong> — turn AI features off at any
-      time (the setting that governs whether content is sent to Google);
-      turn off Encrypted backup to stop and delete the server backup;
-      leave Community or turn off sharing to stop sharing progress
-      numbers.</li>
+      deletes the server copies of your health data and your Community data,
+      then permanently erases your account, health profile, meal timeline, and
+      chat history from your device. If you have logged out and back in, an
+      older server copy can remain: before you delete, read
+      <a href="privacy-policy.html#older-copy">An older copy after logging out</a>.</li>
+      <li><strong>Withdraw consent</strong> — withdraw AI consent at any
+      time (the setting that governs whether content is sent to Google); manage
+      either storage mode under Profile → Who can see my data and request deletion
+      of the server copy; turn off “Share my progress” in Profile →
+      Friends (Tribe) to stop sharing progress numbers.</li>
       <li><strong>Appeal</strong> — if you believe a request was not
       honored, contact us at the address below.</li>
     </ol>
-    <p><strong>Deletion timing:</strong> in the app, Delete Account &amp;
-    Data takes effect immediately. As a backstop commitment consistent with
+    <p><strong>Deletion timing:</strong> in the app, Delete account
+    takes effect immediately. If the server cannot be reached, the app tells you
+    that deletion did not finish; contact us, and we will complete it once we can confirm that the request comes from you. As a backstop commitment consistent with
     MHMDA, any consumer health data deletion request will be completed
-    <strong>within 45 days</strong> at the outside.</p>
+    <strong>within 45 days</strong> at the outside, unless we cannot tell which
+    copy is yours, or cannot confirm that the request comes from you. In that case we will tell you so within the same 45 days.</p>
   </div>
 
   <div class="card disclaimer">
@@ -289,8 +316,9 @@
   <div class="card">
     <h2>Retention</h2>
     <p>Your health data is retained on your device, and in the server backup
-    described above, for as long as you use the app and keep backup enabled.
-    It is deleted on request as described above, and it is not retained
+    described above, for as long as you use the app and keep backup or
+    continuous storage on. Uninstalling the app alone does not delete server
+    copies. It is deleted on request as described above, and it is not retained
     longer than needed for the purposes listed in this policy.</p>
   </div>
 
@@ -309,11 +337,11 @@
     <h2>Contact</h2>
     <p>Questions, access, deletion, or consent-withdrawal requests regarding
     consumer health data:
-    <a href="mailto:privacy@alerelabs.ai">privacy@alerelabs.ai</a></p>
+    <a href="mailto:support@alerelabs.ai">support@alerelabs.ai</a></p>
   </div>
 
   <footer>
-    Aleré Labs · Consumer Health Data Privacy Policy · Version 1.0, effective October 22, 2026.
+    Aleré Labs · Consumer Health Data Privacy Policy · Version 1.1.
   </footer>
 </div>
 </body>

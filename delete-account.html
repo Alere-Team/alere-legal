@@ -12,13 +12,14 @@
 </head>
 <body>
 <h1>Delete your Aleré account and data</h1>
-<p>This page is for people who use the <strong>Aleré</strong> app by Aleré Labs. You can delete your account and every piece of data Aleré holds about you at any time, from inside the app, with no email or support ticket needed.</p>
+<p>This page is for people who use the <strong>Aleré</strong> app by Aleré Labs. You can delete your account and your data at any time, from inside the app. If you have logged out and back in, read <a href="#older-copy">An older copy after logging out</a> first, because you may need to email us. A few records are kept. They are listed under “What is kept” below.</p>
 
 <h2>Steps to delete your account in the app</h2>
 <ol>
   <li>Open Aleré and tap your initial in the top-right corner to open <strong>Profile</strong>.</li>
   <li>Scroll to the bottom and tap <strong>Delete account</strong>.</li>
-  <li>Confirm. Deletion is immediate and cannot be undone.</li>
+  <li>Tap <strong>Continue to delete</strong>, then enter your password or PIN, or type “delete” if your account has neither.</li>
+  <li>Tap <strong>Delete my account</strong>. It takes effect immediately and cannot be undone.</li>
 </ol>
 
 <h2>What is deleted</h2>
@@ -28,19 +29,36 @@
   <li>Your Metabolic Twin timeline: every meal scan, glucose estimate, check-in and lab entry.</li>
   <li>Your chat history with Alis and the patterns Alis learned about you.</li>
   <li>Your community profile, friend links, streaks and points.</li>
-  <li>The private server backup of all of the above, if backup was on.</li>
+  <li>Your server copies: standard backup and, if you used it, continuous storage.</li>
+  <li>Your usage records, your tester agreement record, your research choice and your research data.</li>
+  <li>Any clinician's access to your data, the summary you sent them and the list of times it was used.</li>
 </ul>
-<p>Everything above is removed from the phone and from Aleré's server at the moment you confirm. Nothing is kept.</p>
+<p>Aleré deletes the server copies first. It then asks its server to delete your sign-in record, and erases your account from the phone. If the server cannot finish (for example, it cannot be reached), the app tells you that deletion did not finish; contact us, and we will complete it once we can confirm that the request comes from you.</p>
+
+<h2 id="older-copy">An older copy after logging out</h2>
+<p>In app builds up to 104, logging out can leave an older copy of your data on Aleré's server. This can happen if you signed up with a name only or with Apple, or if your email account was made before our server handled email sign-in or while our server could not be reached or had a problem. When you log in again, your data is still on your phone, but backup starts a new server copy. Turning off backup, stopping Research sharing or deleting your account then affects only the new copy, and the app does not warn you about the older one. Other users cannot open the backup in it. But your Community friends may still see your old profile, and your old progress numbers if sharing was on. A clinician you gave access to may still read the summary you sent. You cannot stop either of these in the app. If this may apply to you and you have logged out and back in, email <a href="mailto:support@alerelabs.ai">support@alerelabs.ai</a> and wait for our reply before you delete your account or turn off backup. Send the User ID shown in Profile → About (Build 103 or later), and any earlier User ID or Community username you have. We use them to look for the older copy. If we cannot tell which copy is yours, or cannot confirm that the request comes from you, we will tell you so, and we will not delete that copy.</p>
+<p>Also in app builds up to 104: when you delete your account, wait until the delete has finished, and let nobody else log in on that phone meanwhile.</p>
+
+<h2>What is kept</h2>
+<ul>
+  <li>Reports other people filed against you in Community are kept. So is another member's block on you.</li>
+  <li>If you are a clinician, the record that you accessed a client's data is kept so that access stays accountable. So is the client's record that they once gave you access. The access itself ends.</li>
+  <li>Deleting your account does not remove crash reports already sent to Sentry.</li>
+  <li>To limit misuse, the server counts requests under scrambled (hashed) forms of your IP address and your account or app ID. Those counts are kept. It does not save what is in the requests.</li>
+  <li>Bug reports you sent us by email stay in our support inbox.</li>
+  <li>Our database backups can still hold a copy of data you deleted. We keep the newest 28 backups and delete the oldest as new ones are made.</li>
+</ul>
+<p>The Community, clinician and request-count records have no set end date.</p>
 
 <h2>Deleting some data without deleting your account</h2>
 <ul>
   <li>Any single meal, check-in or lab entry can be deleted from your Metabolic Twin timeline (tap the entry, then Delete).</li>
-  <li><strong>Profile → Encrypted backup → off</strong> deletes the server copy of your data while keeping it on your phone.</li>
+  <li><strong>Profile → Who can see my data → Encrypted backup → off</strong> deletes the server copy of your data while keeping it on your phone. This also removes your Community profile, friend links and progress numbers, your clinicians' access, the summary you sent them and the list of times it was used, your usage history, your tester agreement record, and your research choice and any research data. See also <a href="#older-copy">An older copy after logging out</a>.</li>
   <li>Uninstalling the app removes everything stored on the phone; if backup was on, turn it off first to remove the server copy too.</li>
 </ul>
 
 <h2>If you can no longer open the app</h2>
-<p class="note">Email <a href="mailto:support@alerelabs.ai">support@alerelabs.ai</a> from the address you used in the app (or tell us the name you signed up with) and ask for deletion. We delete the server copy and confirm by reply. There is no retention period.</p>
+<p class="note">Email <a href="mailto:support@alerelabs.ai">support@alerelabs.ai</a> from the address you used in the app and ask for deletion. If you signed up with a name only or with Apple, your sign-in record has no name or email in it, so tell us your User ID if you noted it (Profile → About shows it), or your Community username if you have one. Without one of these we may not be able to find your data. When we can tell which server copy is yours and can confirm that the request comes from you, we delete it and confirm by reply. We will complete your request within 45 days at the outside, unless we cannot tell which copy is yours, or cannot confirm that the request comes from you. In that case we will tell you so within the same 45 days. The records under “What is kept” stay.</p>
 
 <p style="margin-top:2.5rem;font-size:.9rem;color:#5b6b7b">See also the <a href="privacy-policy.html">Privacy Policy</a> and the <a href="consumer-health-data-privacy-policy.html">Consumer Health Data Privacy Policy</a>.</p>
 </body>
